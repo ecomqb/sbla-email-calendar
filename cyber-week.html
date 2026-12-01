@@ -182,21 +182,19 @@ const EYE="/products/eye-lift-wand", XL="/products/neck-chin-jawline-sculpting-w
 
 const DAYS=[
  {d:30,m:"Nov",dow:"Mon",off:true,note:"Cyber Monday. See the November calendar."},
- {d:1,dow:"Tue",title:"Cyber Week launch",note:"Cyber Monday is extended into Cyber Week. Check whether this morning's send already went out before building CW 1.",sends:[
+ {d:1,dow:"Tue",title:"Cyber Week launch",note:"Cyber Monday is extended into Cyber Week. PM is Eye Lift at Home (chosen and scheduled).",sends:[
   s("AM","CW 1","site","Extension","We extended Cyber Monday. 50% off all week.","Cyber Week is on: every wand and set half off, plus a free Lip Plump & Sculpt over $30.","\"Extended\" stamp over the Cyber Monday hero (matches the site banners), then the three wands at 50% off and the free-gift band. Make clear it runs through Sunday.","Shop Cyber Week → "+ALL),
-  tbd("CW 2","Storewide launch resend style works best on launch nights.",[
-   c("12.01. Cyber Monday Launch RESEND","Dec 2, 2025","$7,573","$0.088",K+"01KBD61TJ3D5361G8VSY8FVA94/reports",G+"1F9LJTj-LXBfLgw7Smog2iC9N5Xzxl3mRWzewFId-9sc/edit","Same week last year; 2nd-best campaign since June 2025."),
-   c("12/2 (Afternoon) - BFCM Sale 50% Off + Gift - All Products","Dec 2, 2024","$18,424","$0.126",K+"01JV8MNVHGSPSS50G54PFNWYDV/reports",G+"1MfVrfL3ikvnNkDiDH9QRZ1eo9iW3qijI6iVUojqGyHA/edit","#2 all-time. Same offer shape (50% + gift), same week.")])]},
- {d:2,dow:"Wed",title:"Eye Lift Wand",sends:[
-  s("AM","CW 3","eye","Results + science","Lifted lids in minutes, now 50% off","The Eye Lift Wand is in stock, plus a free Lip Plump & Sculpt.","Unretouched before/afters first, then the study (95% saw a significant lift, 95% fewer lines, 100% less crepiness and puffiness). Sold out 10 times; in stock now.","Get my Eye Lift Wand → "+EYE),
-  tbd("CW 4","After a product AM, a storewide PM keeps the alternation.",[
+  s("PM","CW 2","eye","Scheduled","Eye Lift at Home","Chosen from past performance and already scheduled in Klaviyo.","Eye Lift at Home, as scheduled. No changes needed.","Eye Lift Wand → "+EYE)]},
+ {d:2,dow:"Wed",title:"Holiday gifting",sends:[
+  s("AM","CW 3","site","Gifting","Holiday gifts, all half off","Every wand and set 50% off, plus a free Lip Plump & Sculpt over $30.","Gift guide by recipient and budget. Note holiday shipping cutoffs if known. The $30 threshold means almost every order gets the gift; say so.","Shop gifts → "+ALL),
+  tbd("CW 4","After a storewide AM, a product PM keeps the alternation. Eye Lift already runs Dec 1 PM and Dec 3 AM, so Facelift is listed first.",[
+   c("07.10. Liquid Facelift is Back","Jul 10, 2025","$6,878","$0.186",K+"01JZTE8VCQF3Z5V1AY46T4BHN4/reports",G+"1d72shFDLO65QMH1RMeelRqmpAUmv3biKJehZtrDGpSI/edit","Best revenue per recipient since June 2025."),
+   c("21.05. Eye Lift Wand Spotlight","May 21, 2025","$16,864","$0.150",K+"01JVSA9XBS7CDXB2N98GKHGH0C/reports",G+"1IkSsbAeMvwCi3Qx1bjV-cZi72NTz-b5fIDFBUK66btM/edit","Best non-BFCM campaign; single-product.")])]},
+ {d:3,dow:"Thu",title:"Eye Lift Wand",sends:[
+  s("AM","CW 5","eye","Results + science","Lifted lids in minutes, now 50% off","The Eye Lift Wand is in stock, plus a free Lip Plump & Sculpt.","Unretouched before/afters first, then the study (95% saw a significant lift, 95% fewer lines, 100% less crepiness and puffiness). Sold out 10 times; in stock now.","Get my Eye Lift Wand → "+EYE),
+  tbd("CW 6","After a product AM, a storewide PM keeps the alternation.",[
    c("11/26 - BFCM Sale 50% Off + Gift - All Products","Nov 26, 2024","$23,356","$0.161",K+"01JV8MG0Q5SN7CZ41KX5RD04V9/reports",G+"1GjPZ4V_0vrLKTUl_KpsGvR9Kd28NIE0VuBpAKx2tgCQ/edit","#1 campaign since June 2024."),
    c("11/29 (Evening) - Resend of 11/26 - BFCM Sale 50% Off + Gift","Nov 30, 2024","$13,350","$0.091",K+"01JV8MM2N647MSMCNNKED4GFV8/reports",G+"1wW0YXyK4msrKekaO9F8147fujaS6kFMJ-fPBQlv5KrM/edit","Proven evening send of the same creative.")])]},
- {d:3,dow:"Thu",title:"Holiday gifting",sends:[
-  s("AM","CW 5","site","Gifting","Holiday gifts, all half off","Every wand and set 50% off, plus a free Lip Plump & Sculpt over $30.","Gift guide by recipient and budget. Note holiday shipping cutoffs if known. The $30 threshold means almost every order gets the gift; say so.","Shop gifts → "+ALL),
-  tbd("CW 6","After a storewide AM, a product PM keeps the alternation.",[
-   c("21.05. Eye Lift Wand Spotlight","May 21, 2025","$16,864","$0.150",K+"01JVSA9XBS7CDXB2N98GKHGH0C/reports",G+"1IkSsbAeMvwCi3Qx1bjV-cZi72NTz-b5fIDFBUK66btM/edit","Best non-BFCM campaign; single-product."),
-   c("07.10. Liquid Facelift is Back","Jul 10, 2025","$6,878","$0.186",K+"01JZTE8VCQF3Z5V1AY46T4BHN4/reports",G+"1d72shFDLO65QMH1RMeelRqmpAUmv3biKJehZtrDGpSI/edit","Best revenue per recipient since June 2025.")])]},
  {d:4,dow:"Fri",title:"Liquid Facelift Wand",sends:[
   s("AM","CW 7","face","Science + results","Visible results in 2 hours, now 50% off","The Liquid Facelift Wand. No needles, plus a free Lip Plump & Sculpt.","100% saw a visible reduction in forehead lines, nasolabial folds and skin laxity. Then before/afters. Confirm whether the free refill cartridge still applies.","Get the Facelift Wand → "+FACE),
   tbd("CW 8","Storewide PM after a product AM.",[
@@ -252,7 +250,7 @@ function card(z,am){
    </div>`;
   return `
    <div class="card">
-     <div class="top"><span class="chip k-${z.kind}"><i class="dot"></i>${esc(z.code)}</span><span class="meta">${z.t} · ${am} · ${esc(z.type)}</span></div>
+     <div class="top"><span class="chip k-${z.kind}"><i class="dot"></i>${esc(z.code)}</span><span class="meta">${z.t} · ${z.t==="AM"?am:"6pm ET"} · ${esc(z.type)}</span></div>
      <div class="subjL">${esc(z.subj)}</div>
      <div class="pv">Preview: ${esc(z.prev)}</div>
      <dl><dt>Angle</dt><dd>${esc(z.angle)}</dd><dt>CTA</dt><dd>${esc(z.cta)}</dd></dl>
