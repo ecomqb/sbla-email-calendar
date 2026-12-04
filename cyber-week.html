@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SBLA Cyber Week Calendar</title>
+<title>SBLA December Email Calendar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -122,7 +122,7 @@ td b{font-weight:600}
 @media (max-width:820px){.day.past{display:none}.show-past .day.past{display:flex}}
 </style>
 <style>
-.p-cw{background:#1f4f8a;color:#fff}
+.p-cw{background:#1f4f8a;color:#fff} .p-hol{background:#F6B0FF;color:#2C0B41} .p-ship{background:#c8962e;color:#1b1206}
 .tbd{border:1px dashed var(--line);border-radius:6px;padding:6px 8px;background:var(--dim)}
 .tbd .st{color:var(--muted);font-style:italic;font-weight:500}
 .card.tbdc{border-style:dashed;background:var(--dim)}
@@ -137,8 +137,8 @@ td b{font-weight:600}
 <div class="wrap">
   <header>
     <div>
-      <h1>Cyber Week Email Calendar</h1>
-      <p class="sub">Dec 1–6, 2026. Cyber Monday is extended into Cyber Week, ending Sunday, Dec 6. AM sends are planned; every PM send is TBD, to be picked from past performance. Suggested candidates are listed on each PM card. Click a day for the brief.</p>
+      <h1>December Email Calendar</h1>
+      <p class="sub">Dec 1–26, 2026. Cyber Week (Dec 1–6), then the 40% off holiday sale, "The Most Wanderful Time of the Year" (Dec 7–26), with the Dec 14 holiday shipping deadline as the focus on Dec 12–14 and stocking-stuffer emails mixed in. AM sends are planned; every PM send is TBD, to be picked from past performance, with suggested candidates on each PM card. Click a day for the brief.</p>
     </div>
     <div class="legend" aria-label="Legend">
       <span class="chip k-site"><i class="dot"></i>Storewide</span>
@@ -148,21 +148,28 @@ td b{font-weight:600}
       <span class="chip k-tbd">PM · TBD</span>
     </div>
   </header>
-  <div class="offer">Offer all week: 50% off everything + a free Lip Plump &amp; Sculpt ($52 value) on orders over $30. Same as the Cyber Monday Extended banners.</div>
   <div class="meta">
     <span><b>AM</b> 9am ET weekdays, 11am ET weekends · Randi Emails + GS | 180 Days Engaged</span>
     <span><b>PM</b> 6pm ET · TBD from past performance · GS | 30 Days Engaged + GS | High Value + 30 Days Non-Openers</span>
     <span><b>Excluded</b> spam, bounced 3+, ordered in last 14 days</span>
   </div>
 
-  <div class="cal" role="grid" aria-label="Cyber Week 2026 email calendar">
+  <div class="tabs" role="group" aria-label="Phase">
+    <button type="button" data-ph="all" aria-pressed="true">Whole month</button>
+    <button type="button" data-ph="cw">Cyber Week</button>
+    <button type="button" data-ph="hol">Most Wanderful</button>
+    <button type="button" data-ph="ship">Dec 14 shipping</button>
+    <button type="button" data-ph="hol2">Wanderful + stocking stuffers</button>
+  </div>
+
+  <div class="cal" role="grid" aria-label="December 2026 email calendar">
     <div class="dow" role="row"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
     <div id="weeks" style="display:grid;gap:1px"></div>
   </div>
 
   <section class="detail" id="detail" aria-live="polite"></section>
 
-  <p class="foot">Planning only; nothing is built in Klaviyo. Countdowns say "Cyber Week ends", never "50% off ends". No subject line or preview implies results take a while. The 95% / 95% / 100% study belongs to the Eye Lift Wand only; XL copy uses "clinically proven to re-sculpt" with no percentages. 50% prices: Eye Lift $74.50, XL $64.50, Facelift $89.50 (confirm set prices before build). The live site banners still read "Cyber Monday Extended"; swap them to Cyber Week if the emails use that name. PM candidates come from the Klaviyo campaign report pulled Oct 29, 2026 (<a href="https://claude.ai/artifact/XcwPXMFw78eT3ynaCcCmiz">top campaigns doc</a>); November 2026 sends aren't in it yet. Any reused email needs its offer, gift and dates updated to Cyber Week. November calendar: <a href="https://ecomqb.github.io/sbla-email-calendar/">ecomqb.github.io/sbla-email-calendar</a>.</p>
+  <p class="foot">Planning only; nothing is built in Klaviyo. Countdowns say "Cyber Week ends" or "holiday delivery ends", never "the sale ends". No subject line or preview implies results take a while. The 95% / 95% / 100% study belongs to the Eye Lift Wand only; XL copy uses "clinically proven to re-sculpt" with no percentages. Prices at 50% off: Eye Lift $74.50, XL $64.50, Facelift $89.50. At 40% off: Eye Lift $89.40, XL $77.40, Facelift $107.40, Lip Plump &amp; Sculpt about $31.20. Confirm set and Lip Plump prices before build. After Dec 14, don't promise delivery by Dec 25 unless faster shipping is confirmed. PM candidates: Cyber Week days use the Klaviyo report pulled Oct 29, 2026 (<a href="https://claude.ai/artifact/XcwPXMFw78eT3ynaCcCmiz">top campaigns doc</a>); Dec 7–26 use December 2025 sends pulled Dec 4, 2026, with revenue on Shopify Placed Order. Any reused email needs its offer, dates and look updated. November calendar: <a href="https://ecomqb.github.io/sbla-email-calendar/">ecomqb.github.io/sbla-email-calendar</a>.</p>
 </div>
 
 <script>
@@ -171,9 +178,16 @@ td b{font-weight:600}
    A send: s(time, code, kind, type, subject, preview, angle, cta)
    kind: site | eye | face | neck
    A TBD PM: tbd(code, note, [candidates]) — replace with s(...) once picked.
-   A candidate: c(name, sent, revenue, revPerRecipient, reportLink, emailLink, why)
+   A candidate: c(name, sent, revenue, revPerRecipient, reportLink, emailLink or null, why)
+   ph (phase): cw | hol | ship | hol2
    =================================== */
-const OFFER="50% off everything + a free Lip Plump & Sculpt ($52 value) on orders over $30";
+const OFFERS={
+ cw:"50% off everything + a free Lip Plump & Sculpt ($52 value) on orders over $30",
+ hol:"40% off everything: The Most Wanderful Time of the Year",
+ ship:"40% off everything · order by Dec 14 for holiday delivery",
+ hol2:"40% off everything: The Most Wanderful Time of the Year",
+};
+const PH={cw:["p-cw","Cyber Week"],hol:["p-hol","Most Wanderful"],ship:["p-ship","Dec 14 shipping"],hol2:["p-hol","Most Wanderful"]};
 const s=(t,code,kind,type,subj,prev,angle,cta)=>({t,code,kind,type,subj,prev,angle,cta});
 const tbd=(code,note,cands)=>({t:"PM",code,kind:"tbd",type:"TBD",tbd:true,note,cands});
 const c=(name,sent,rev,rpr,rep,email,why)=>({name,sent,rev,rpr,rep,email,why});
@@ -182,47 +196,141 @@ const EYE="/products/eye-lift-wand", XL="/products/neck-chin-jawline-sculpting-w
 
 const DAYS=[
  {d:30,m:"Nov",dow:"Mon",off:true,note:"Cyber Monday. See the November calendar."},
- {d:1,dow:"Tue",title:"Cyber Week launch",note:"Cyber Monday is extended into Cyber Week. PM is Eye Lift at Home (chosen and scheduled).",sends:[
+ {d:1,dow:"Tue",ph:"cw",title:"Cyber Week launch",note:"Cyber Monday is extended into Cyber Week. PM is Eye Lift at Home (chosen and scheduled).",sends:[
   s("AM","CW 1","site","Extension","We extended Cyber Monday. 50% off all week.","Cyber Week is on: every wand and set half off, plus a free Lip Plump & Sculpt over $30.","\"Extended\" stamp over the Cyber Monday hero (matches the site banners), then the three wands at 50% off and the free-gift band. Make clear it runs through Sunday.","Shop Cyber Week → "+ALL),
   s("PM","CW 2","eye","Scheduled","Eye Lift at Home","Chosen from past performance and already scheduled in Klaviyo.","Eye Lift at Home, as scheduled. No changes needed.","Eye Lift Wand → "+EYE)]},
- {d:2,dow:"Wed",title:"Holiday gifting",sends:[
+ {d:2,dow:"Wed",ph:"cw",title:"Holiday gifting",sends:[
   s("AM","CW 3","site","Gifting","Holiday gifts, all half off","Every wand and set 50% off, plus a free Lip Plump & Sculpt over $30.","Gift guide by recipient and budget. Note holiday shipping cutoffs if known. The $30 threshold means almost every order gets the gift; say so.","Shop gifts → "+ALL),
   tbd("CW 4","After a storewide AM, a product PM keeps the alternation. Eye Lift already runs Dec 1 PM and Dec 3 AM, so Facelift is listed first.",[
    c("07.10. Liquid Facelift is Back","Jul 10, 2025","$6,878","$0.186",K+"01JZTE8VCQF3Z5V1AY46T4BHN4/reports",G+"1d72shFDLO65QMH1RMeelRqmpAUmv3biKJehZtrDGpSI/edit","Best revenue per recipient since June 2025."),
    c("21.05. Eye Lift Wand Spotlight","May 21, 2025","$16,864","$0.150",K+"01JVSA9XBS7CDXB2N98GKHGH0C/reports",G+"1IkSsbAeMvwCi3Qx1bjV-cZi72NTz-b5fIDFBUK66btM/edit","Best non-BFCM campaign; single-product.")])]},
- {d:3,dow:"Thu",title:"Eye Lift Wand",sends:[
+ {d:3,dow:"Thu",ph:"cw",title:"Eye Lift Wand",sends:[
   s("AM","CW 5","eye","Results + science","Lifted lids in minutes, now 50% off","The Eye Lift Wand is in stock, plus a free Lip Plump & Sculpt.","Unretouched before/afters first, then the study (95% saw a significant lift, 95% fewer lines, 100% less crepiness and puffiness). Sold out 10 times; in stock now.","Get my Eye Lift Wand → "+EYE),
   tbd("CW 6","After a product AM, a storewide PM keeps the alternation.",[
    c("11/26 - BFCM Sale 50% Off + Gift - All Products","Nov 26, 2024","$23,356","$0.161",K+"01JV8MG0Q5SN7CZ41KX5RD04V9/reports",G+"1GjPZ4V_0vrLKTUl_KpsGvR9Kd28NIE0VuBpAKx2tgCQ/edit","#1 campaign since June 2024."),
    c("11/29 (Evening) - Resend of 11/26 - BFCM Sale 50% Off + Gift","Nov 30, 2024","$13,350","$0.091",K+"01JV8MM2N647MSMCNNKED4GFV8/reports",G+"1wW0YXyK4msrKekaO9F8147fujaS6kFMJ-fPBQlv5KrM/edit","Proven evening send of the same creative.")])]},
- {d:4,dow:"Fri",title:"Liquid Facelift Wand",sends:[
+ {d:4,dow:"Fri",ph:"cw",title:"Liquid Facelift Wand",sends:[
   s("AM","CW 7","face","Science + results","Visible results in 2 hours, now 50% off","The Liquid Facelift Wand. No needles, plus a free Lip Plump & Sculpt.","100% saw a visible reduction in forehead lines, nasolabial folds and skin laxity. Then before/afters. Confirm whether the free refill cartridge still applies.","Get the Facelift Wand → "+FACE),
   tbd("CW 8","Storewide PM after a product AM.",[
    c("12/1 (Afternoon) - BFCM Sale 50% Off + Gift - All Products","Dec 1, 2024","$14,027","$0.096",K+"01JV8MK5NZMEADBGPEEM89409M/reports",G+"1JFaw3tHemONojYmalHk-f6pBuLdlN-6ij4lt8_N_7rY/edit","Same week, same offer shape."),
    c("12/2 (Morning) - BFCM Sale 50% Off + Gift - All Products","Dec 2, 2024","$16,156","$0.081",K+"01JV8MK7JM3E3P7EX07MS3Z4KZ/reports",G+"1fXuYJj2edZqyuv1ZHxT78DslwncGgzAlZISvupUnbvY/edit","#6 all-time; broad-list storewide.")])]},
- {d:5,dow:"Sat",title:"XL + Duo Sets",sends:[
+ {d:5,dow:"Sat",ph:"cw",title:"XL + Duo Sets",sends:[
   s("AM","CW 9","neck","Results","Jawline goals, 50% off","Real XL side profiles, plus a free Lip Plump & Sculpt over $30.","XL and Duo side-profile before/afters. \"Clinically proven to re-sculpt\", no percentages, no day counts in subject or preview. XL Duo Set and Original + XL Duo as value plays.","Shop neck → /collections/neck"),
   tbd("CW 10","Last full evening before the final day. Storewide or a strong product send.",[
    c("11/29 - BFCM Sale 50% Off + Gift - All Products","Nov 29, 2024","$15,990","$0.079",K+"01JV8MJS8YAX05WD4YTH4CRFWH/reports",G+"1xYNARGYmC14D9lksW2cGoG3PykW2niKXF4EEuOkDQ74/edit","#7 all-time; weekend storewide."),
    c("16.05. Warming Email 4","May 16, 2025","$12,877","$0.207",K+"01JV7N287QFNYTW0JM6RZRK89F/reports",G+"1bqflcj2_aTIG6gIzJbmi1DAKRWV70nOrCLNphKH4KOc/edit","Highest revenue per recipient in the top 15.")])]},
- {d:6,dow:"Sun",title:"Last day of Cyber Week",note:"Two sends on the final day, even though some Sundays get one. Drop the PM if you'd rather keep Sunday single.",sends:[
+ {d:6,dow:"Sun",ph:"cw",title:"Last day of Cyber Week",note:"Two sends on the final day, even though some Sundays get one. Drop the PM if you'd rather keep Sunday single.",sends:[
   s("AM","CW 11","site","Last day","Last day: Cyber Week ends tonight","50% off everything, plus a free Lip Plump & Sculpt over $30. Ends at midnight.","Countdown timer up top, then the three wands and sets. Say \"Cyber Week ends\", not \"50% off ends\".","Shop before midnight → "+ALL),
   tbd("CW 12","Ending-tonight send. Rebuild with a countdown and \"Cyber Week ends\" copy.",[
    c("11.30. BF Ends Tonight PM send","Dec 1, 2025","$6,564","$0.080",K+"01KBA6Y545R7MJAWMMTVWC6PSZ/reports",G+"1vpLKb1ii13i_KEhd3KGI_YMCs91rupEWGhqjgKVSWw0/edit","Last year's ending-tonight PM; 0.42% click rate."),
    c("12.31. Boxing Week Sale Ending","Dec 31, 2025","$6,880","$0.069",K+"01KDN4F7XQ5GPW8Q697115DV7D/reports",G+"10JilrVFi2pf7NMLSfminD8kVXJQEjUGR4gtK2uSBjWU/edit","Best-earning \"ending\" send since June 2025.")])]},
+ /* ---- The Most Wanderful Time of the Year: 40% off, Mon Dec 7 – Fri Dec 11 ---- */
+ {d:7,dow:"Mon",ph:"hol",title:"Holiday sale launch",sends:[
+  s("AM","HOL 1","site","Launch","The Most Wanderful Time of the Year: 40% off","Every wand and set, 40% off for the holidays.","New holiday look. Offer-first hero with the \"Most Wanderful Time of the Year\" line, then the three wands at 40% off (Eye Lift $89.40, XL $77.40, Facelift $107.40) and sets.","Shop the holiday sale → "+ALL),
+  tbd("HOL 2","Launch night: last year's 40% launch resend was the best December send.",[
+   c("12.07. 40% Extended Resend","Dec 7, 2025","$5,017","$0.049",K+"01KBXF0RAYZZ6GY2TY28R487ZV/reports",null,"Best-earning December 2025 send."),
+   c("12.07. 40% Extended","Dec 7, 2025","$4,759","$0.034",K+"01KBQQ55ENT158R8G0NT7YPEBV/reports",null,"Same creative, morning send.")])]},
+ {d:8,dow:"Tue",ph:"hol",title:"Eye Lift Wand",sends:[
+  s("AM","HOL 3","eye","Results + gift","The gift of lifted lids, 40% off","The Eye Lift Wand: visible lift in minutes. Now $89.40.","Gift framing over unretouched before/afters, then the study line (95% saw a significant lift). Sold out 10 times; in stock now.","Gift the Eye Lift Wand → "+EYE),
+  tbd("HOL 4","Storewide or sets PM after a product AM.",[
+   c("12.05. COLLECTION SETS","Dec 5, 2025","$4,047","$0.060",K+"01KBQ1G8TMX04DXX83PT5NJ198/reports",null,"Best revenue per recipient in December 2025."),
+   c("12.05. COLLECTION SETS Resend","Dec 5, 2025","$4,646","$0.056",K+"01KBR61370B708XGTG34B7C0J1/reports",null,"Evening resend of the same; #3 for December.")])]},
+ {d:9,dow:"Wed",ph:"hol",title:"Stocking stuffers",sends:[
+  s("AM","HOL 5","site","Stocking stuffers","Stocking stuffers that steal the show","Small gifts, big glow. All 40% off.","Stocking-stuffer edit: Lip Plump & Sculpt first (about $31 at 40% off; confirm price), then the Eye Lift Wand and the smaller wands. Price-led grid, \"under $X\" tags.","Shop stocking stuffers → "+ALL),
+  tbd("HOL 6","Product PM after a storewide AM.",[
+   c("12.11. 40% Sale (ELW)","Dec 11, 2025","$3,540","$0.036",K+"01KC1Z1GA74HFV4M2ZEXM93XKE/reports",null,"Best product send of December 2025."),
+   c("12.14. Vogue-Approved Wands","Dec 14, 2025","$3,153","$0.031",K+"01KC4A9BZFBHJ4K1WREHXGV2BR/reports",null,"Press angle; strong for a weekday.")])]},
+ {d:10,dow:"Thu",ph:"hol",title:"Liquid Facelift Wand",sends:[
+  s("AM","HOL 7","face","Science + results","Visible results in 2 hours, 40% off","The Liquid Facelift Wand. No needles. Now $107.40.","100% saw a visible reduction in forehead lines, nasolabial folds and skin laxity. Then before/afters. Confirm whether the free refill cartridge still applies.","Get the Facelift Wand → "+FACE),
+  tbd("HOL 8","Storewide PM after a product AM.",[
+   c("12.07. 40% Extended Resend","Dec 7, 2025","$5,017","$0.049",K+"01KBXF0RAYZZ6GY2TY28R487ZV/reports",null,"Best-earning December 2025 send."),
+   c("12.26. 40% SALE + FREE GIFT","Dec 26, 2025","$2,968","$0.030",K+"01KD3528AVANES1EYBHXR8GA4R/reports",null,"40% storewide; drop the free gift unless it's on.")])]},
+ {d:11,dow:"Fri",ph:"hol",title:"Gift sets",sends:[
+  s("AM","HOL 9","site","Sets","Gift sets, all 40% off","Your Best Face Set, XL Duo and more, wrapped up for the holidays.","Sets-led gift guide (Your Best Face Set, XL Duo Set, Original + XL Duo). Tease the Dec 14 shipping deadline in a small band.","Shop gift sets → "+ALL),
+  tbd("HOL 10","Product or press PM. Sets go AM, so lean product.",[
+   c("12.14. Vogue-Approved Wands","Dec 14, 2025","$3,153","$0.031",K+"01KC4A9BZFBHJ4K1WREHXGV2BR/reports",null,"Press-led wands."),
+   c("12.15. Holiday Gift Guide","Dec 15, 2025","$1,749","$0.018",K+"01KCH0Y55H2FGQR8TVSEV518TH/reports",null,"Gift-guide format if you want a storewide PM.")])]},
+ /* ---- Dec 14 shipping deadline weekend: still 40% off ---- */
+ {d:12,dow:"Sat",ph:"ship",title:"Order by Dec 14 for the holidays",sends:[
+  s("AM","HOL 11","site","Shipping deadline","Order by Monday to get it by the holidays","Everything is 40% off. Dec 14 is the last day for holiday delivery.","Deadline-first hero (\"Order by Dec 14\"), then best-sellers and sets at 40% off. Confirm the exact cutoff time and shipping method.","Shop before the deadline → "+ALL),
+  tbd("HOL 12","Shipping-deadline PM.",[
+   c("12.18. Express Shipping","Dec 18, 2025","$2,812","$0.028",K+"01KCRKB0QQG1BHDN5DP7XYATFV/reports",null,"Shipping-led storewide."),
+   c("12.16. Last Chance For Christmas Delivery","Dec 16, 2025","$2,722","$0.027",K+"01KCH4SMRRENMXCC4NNX6WTMCW/reports",null,"Last year's deadline send.")])]},
+ {d:13,dow:"Sun",ph:"ship",title:"Shipping deadline tomorrow · XL",note:"Two sends on deadline weekend, even though some Sundays get one. Drop the PM if you'd rather keep Sunday single.",sends:[
+  s("AM","HOL 13","neck","Deadline + results","The XL Wand, 40% off: order by tomorrow","Real side-profile results. Order by Dec 14 for holiday delivery.","XL and Duo side-profile before/afters, \"clinically proven to re-sculpt\" with no percentages, deadline band.","Get the XL → "+XL),
+  tbd("HOL 14","Plain-text deadline reminder did well last year.",[
+   c("12.20. Plain text Express Shipping","Dec 20, 2025","$3,539","$0.042",K+"01KCXRBKQJADRTTKHBQ7RG152M/reports",null,"Best shipping send last year; plain text."),
+   c("12.16. Plain text Standard Shipping","Dec 16, 2025","$1,975","$0.023",K+"01KCME7QPKPX88AY5T3NBHNB9Q/reports",null,"Plain-text standard-shipping version.")])]},
+ {d:14,dow:"Mon",ph:"ship",title:"Last day for holiday delivery",sends:[
+  s("AM","HOL 15","site","Last day","Last day to order for holiday delivery","Order today and it arrives in time. Everything is 40% off.","Countdown to the cutoff, then best-sellers, sets and stocking stuffers. Say the deadline ends, not the sale; 40% continues.","Order today → "+ALL),
+  tbd("HOL 16","Final-hours deadline PM.",[
+   c("12.19. Final Day for Express Shipping","Dec 19, 2025","$2,997","$0.022",K+"01KCRP2F0NCQHGM45TEJNB5WJH/reports",null,"Last year's final-day shipping send."),
+   c("12.20. Plain text Express Shipping","Dec 20, 2025","$3,539","$0.042",K+"01KCXRBKQJADRTTKHBQ7RG152M/reports",null,"Plain-text alternative.")])]},
+ /* ---- Back to The Most Wanderful Time of the Year, Dec 15 – Dec 26 (stocking stuffers mixed in) ---- */
+ {d:15,dow:"Tue",ph:"hol2",title:"Eye Lift Wand · a gift for you",sends:[
+  s("AM","HOL 17","eye","Self-gift","Your holiday glow-up: the Eye Lift Wand, 40% off","Lifted lids in minutes, just in time for the parties.","Past the shipping deadline, so lean into treating yourself: before/afters, the 95% study line, holiday party framing.","Get my Eye Lift Wand → "+EYE),
+  tbd("HOL 18","Storewide PM after a product AM.",[
+   c("12.07. 40% Extended","Dec 7, 2025","$4,759","$0.034",K+"01KBQQ55ENT158R8G0NT7YPEBV/reports",null,"Strong storewide 40% send."),
+   c("12.05. COLLECTION SETS","Dec 5, 2025","$4,047","$0.060",K+"01KBQ1G8TMX04DXX83PT5NJ198/reports",null,"Sets; best revenue per recipient.")])]},
+ {d:16,dow:"Wed",ph:"hol2",title:"Stocking stuffers",sends:[
+  s("AM","HOL 19","site","Stocking stuffers","Stocking stuffers, 40% off","Lip Plump & Sculpt and more little luxuries.","Second stocking-stuffer edit with different hero products than Dec 9. Don't promise arrival by Dec 25 unless faster shipping is confirmed.","Shop stocking stuffers → "+ALL),
+  tbd("HOL 20","Product PM after a storewide AM.",[
+   c("12.11. 40% Sale (ELW)","Dec 11, 2025","$3,540","$0.036",K+"01KC1Z1GA74HFV4M2ZEXM93XKE/reports",null,"Best product send of December 2025."),
+   c("12.22. ELW","Dec 22, 2025","$2,123","$0.021",K+"01KD2VN6RQ63WRCJHTN8PHZRAW/reports",null,"Eye Lift in the final holiday week.")])]},
+ {d:17,dow:"Thu",ph:"hol2",title:"Liquid Facelift Wand",sends:[
+  s("AM","HOL 21","face","Results","Smoother, firmer, fuller, in 2 hours","Liquid Facelift before & afters. Now 40% off.","Before/afters only, with the 2-hour visible-results line.","See the results → "+FACE),
+  tbd("HOL 22","Storewide PM after a product AM.",[
+   c("12.07. 40% Extended Resend","Dec 7, 2025","$5,017","$0.049",K+"01KBXF0RAYZZ6GY2TY28R487ZV/reports",null,"Best-earning December 2025 send."),
+   c("12.26. 40% SALE + FREE GIFT RESEND","Dec 26, 2025","$2,440","$0.030",K+"01KD6BYWGAYAEQK0KCRFAZPJSG/reports",null,"Highest click rate of December 2025 (0.52%).")])]},
+ {d:18,dow:"Fri",ph:"hol2",title:"Gift yourself",sends:[
+  s("AM","HOL 23","site","Self-gift","Gift yourself something wanderful","Every wand and set, 40% off. You've earned it.","Self-gifting storewide: the three wands, sets, one short review each.","Treat yourself → "+ALL),
+  tbd("HOL 24","Product or shipping PM (if expedited shipping is offered).",[
+   c("12.18. Express Shipping","Dec 18, 2025","$2,812","$0.028",K+"01KCRKB0QQG1BHDN5DP7XYATFV/reports",null,"Use only if express shipping is available."),
+   c("12.14. Vogue-Approved Wands","Dec 14, 2025","$3,153","$0.031",K+"01KC4A9BZFBHJ4K1WREHXGV2BR/reports",null,"Press-led wands.")])]},
+ {d:19,dow:"Sat",ph:"hol2",title:"XL + Duo Sets",sends:[
+  s("AM","HOL 25","neck","Results","Jawline goals, 40% off","Real XL side profiles. XL Duo Set now $135.","Side-profile before/afters, no percentages and no day counts in subject or preview. XL Duo Set and Original + XL Duo as value plays.","Shop neck → /collections/neck"),
+  tbd("HOL 26","Storewide PM after a product AM.",[
+   c("12.26. 40% SALE + FREE GIFT","Dec 26, 2025","$2,968","$0.030",K+"01KD3528AVANES1EYBHXR8GA4R/reports",null,"40% storewide; drop the free gift unless it's on."),
+   c("12.07. 40% Extended","Dec 7, 2025","$4,759","$0.034",K+"01KBQQ55ENT158R8G0NT7YPEBV/reports",null,"Strong storewide 40% send.")])]},
+ {d:20,dow:"Sun",ph:"hol2",title:"Stocking stuffers",note:"Single Sunday send.",sends:[
+  s("AM","HOL 27","site","Stocking stuffers","Last-minute stocking stuffers, 40% off","Little luxuries for them, or for you.","Third stocking-stuffer edit. Gift-for-you angle so arrival dates don't matter.","Shop stocking stuffers → "+ALL)]},
+ {d:21,dow:"Mon",ph:"hol2",title:"Eye Lift Wand",sends:[
+  s("AM","HOL 28","eye","Results","Party-ready eyes in minutes, 40% off","Hooded lids, lifted. Unretouched before & afters.","Before/afters and one UGC still, holiday party framing.","Get my Eye Lift Wand → "+EYE),
+  tbd("HOL 29","Storewide PM after a product AM.",[
+   c("12.05. COLLECTION SETS Resend","Dec 5, 2025","$4,646","$0.056",K+"01KBR61370B708XGTG34B7C0J1/reports",null,"#3 December 2025 send."),
+   c("12.07. 40% Extended Resend","Dec 7, 2025","$5,017","$0.049",K+"01KBXF0RAYZZ6GY2TY28R487ZV/reports",null,"Best-earning December 2025 send.")])]},
+ {d:22,dow:"Tue",ph:"hol2",title:"Press-loved wands",sends:[
+  s("AM","HOL 30","site","Press + reviews","The wands the editors love, 40% off","As seen in Vogue, Allure and Harper's Bazaar.","Press logos and pull quotes (confirm outlets), then the three wands with star ratings.","Shop the favorites → "+ALL),
+  tbd("HOL 31","Product PM after a storewide AM.",[
+   c("12.11. 40% Sale (ELW)","Dec 11, 2025","$3,540","$0.036",K+"01KC1Z1GA74HFV4M2ZEXM93XKE/reports",null,"Best product send of December 2025."),
+   c("12.22. ELW","Dec 22, 2025","$2,123","$0.021",K+"01KD2VN6RQ63WRCJHTN8PHZRAW/reports",null,"Same date last year.")])]},
+ {d:23,dow:"Wed",ph:"hol2",title:"Liquid Facelift Wand",sends:[
+  s("AM","HOL 32","face","Results","Visible results in 2 hours, 40% off","The Liquid Facelift Wand. A gift to yourself.","Before/afters and the 100% study line.","Get the Facelift Wand → "+FACE),
+  tbd("HOL 33","Storewide PM after a product AM.",[
+   c("12.26. 40% SALE + FREE GIFT RESEND","Dec 26, 2025","$2,440","$0.030",K+"01KD6BYWGAYAEQK0KCRFAZPJSG/reports",null,"Highest click rate of December 2025."),
+   c("12.23. Boxing Week","Dec 23, 2025","$1,700","$0.017",K+"01KD2ZQMXB70DW1RXS8Y9HQZX7/reports",null,"Same date last year.")])]},
+ {d:24,dow:"Thu",ph:"hol2",title:"Christmas Eve",note:"One send. Keep it short and warm.",sends:[
+  s("AM","HOL 34","site","Holiday note","Happy holidays from SBLA","40% off everything continues through Dec 26.","Short thank-you note, then the three wands. No hard sell.","Shop the holiday sale → "+ALL)]},
+ {d:25,dow:"Fri",ph:"hol2",title:"Christmas Day",note:"Optional. Last year's Dec 25 send earned $572, the lowest of the month. Skip it if you'd rather.",sends:[
+  s("AM","HOL 35","site","Holiday","Merry Christmas: a little something for you","Everything is still 40% off.","Light self-gift email for anyone with gift money to spend.","Treat yourself → "+ALL)]},
+ {d:26,dow:"Sat",ph:"hol2",title:"Boxing Day",note:"Calendar stops here.",sends:[
+  s("AM","HOL 36","site","Boxing Day","Boxing Day: 40% off everything","Every wand and set, 40% off.","Offer-first Boxing Day hero, three wands, sets. Last year's Boxing Day emails added a free gift; add one only if it's on.","Shop now → "+ALL),
+  tbd("HOL 37","Boxing Day PM.",[
+   c("12.26. 40% SALE + FREE GIFT RESEND","Dec 26, 2025","$2,440","$0.030",K+"01KD6BYWGAYAEQK0KCRFAZPJSG/reports",null,"Same date last year; best click rate of the month."),
+   c("12.26. 40% SALE + FREE GIFT","Dec 26, 2025","$2,968","$0.030",K+"01KD3528AVANES1EYBHXR8GA4R/reports",null,"Same date last year, morning send.")])]},
 ];
 
 const esc=v=>String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const mon=x=>x.m||"Dec";
 function tile(x){
   const el=document.createElement(x.off?"div":"button");
-  el.className="day"+(x.off?" off":"")+(x.empty?" empty":"");
+  el.className="day"+(x.off?" off":"")+(x.empty?" empty":"")+(!x.off&&!x.m&&x.d<TODAY?" past":"");
   el.setAttribute("role","gridcell");
   let h=`<div class="dnum"><span>${x.d}</span><small>${x.m?x.m+" · ":""}${x.dow}</small></div>`;
   if(x.off){ el.innerHTML=h+(x.note?`<div class="offnote">${esc(x.note)}</div>`:""); return el; }
   el.type="button"; el.dataset.d=x.d;
   el.setAttribute("aria-label",`${mon(x)} ${x.d}: ${x.title}. `+x.sends.map(z=>`${z.t} ${z.code}: ${z.tbd?"TBD":z.subj}`).join(". "));
-  h+=`<span class="phase p-cw">Cyber Week</span>`;
+  h+=`<span class="phase ${PH[x.ph][0]}">${PH[x.ph][1]}</span>`;
   h+=x.sends.map(z=>z.tbd
     ?`<div class="slot tbd"><span class="tm">${z.t}</span><span class="code">${esc(z.code)} · TBD</span><span class="st">Selected from past performance</span></div>`
     :`<div class="slot"><span class="tm">${z.t}</span><span class="code"><i class="i-${z.kind}"></i>${esc(z.code)} · ${esc(z.type)}</span><span class="st">${esc(z.subj)}</span></div>`).join("");
@@ -230,11 +338,19 @@ function tile(x){
   el.addEventListener("click",()=>{show(x.d);document.getElementById("detail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
   return el;
 }
+const TODAY=(()=>{const n=new Date();return n.getFullYear()===2026&&n.getMonth()===11?n.getDate():(n>new Date(2026,11,31)?99:0);})(); // earlier December days are dimmed as sent
+let filter="all";
 function render(){
   const W=document.getElementById("weeks"); W.innerHTML="";
-  for(let i=0;i<DAYS.length;i+=7){
+  let list=DAYS.slice();
+  if(filter!=="all"){
+    const idx=list.map((x,i)=>x.ph===filter?i:-1).filter(i=>i>=0);
+    const lo=Math.floor(idx[0]/7)*7, hi=Math.floor(idx[idx.length-1]/7)*7+7;
+    list=list.slice(lo,hi).map(x=>x.ph===filter?x:{d:x.d,m:x.m,dow:x.dow,off:true,empty:true});
+  }
+  for(let i=0;i<list.length;i+=7){
     const wk=document.createElement("div"); wk.className="week"; wk.setAttribute("role","row");
-    DAYS.slice(i,i+7).forEach(x=>wk.appendChild(tile(x)));
+    list.slice(i,i+7).forEach(x=>wk.appendChild(tile(x)));
     while(wk.children.length<7){const e=document.createElement("div");e.className="day off empty";wk.appendChild(e);}
     W.appendChild(wk);
   }
@@ -246,7 +362,7 @@ function card(z,am){
      <div class="subjL">TBD, selected from past performance</div>
      <div class="pv">${esc(z.note)}</div>
      <h3 style="margin:4px 0 0">Suggested candidates</h3>
-     <ul class="cands">${z.cands.map(k=>`<li><b><a href="${k.rep}" target="_blank" rel="noopener">${esc(k.name)}</a></b> · <a href="${k.email}" target="_blank" rel="noopener">view email</a><br><small>${esc(k.sent)} · ${esc(k.rev)} revenue · ${esc(k.rpr)} per recipient · ${esc(k.why)}</small></li>`).join("")}</ul>
+     <ul class="cands">${z.cands.map(k=>`<li><b><a href="${k.rep}" target="_blank" rel="noopener">${esc(k.name)}</a></b>${k.email?` · <a href="${k.email}" target="_blank" rel="noopener">view email</a>`:""}<br><small>${esc(k.sent)} · ${esc(k.rev)} revenue · ${esc(k.rpr)} per recipient · ${esc(k.why)}</small></li>`).join("")}</ul>
    </div>`;
   return `
    <div class="card">
@@ -261,13 +377,17 @@ function show(d){
   document.querySelectorAll(".day").forEach(b=>b.classList.toggle("sel",b.dataset.d==String(d)));
   const am=["Sat","Sun"].includes(x.dow)?"11am ET":"9am ET";
   document.getElementById("detail").innerHTML=`
-   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="phase p-cw">Cyber Week</span><span class="meta">${x.dow}, ${mon(x)} ${x.d}, 2026 · ${x.sends.length===1?"one send":"two sends"}</span></div>
+   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="phase ${PH[x.ph][0]}">${PH[x.ph][1]}</span><span class="meta">${x.dow}, ${mon(x)} ${x.d}, 2026 · ${x.sends.length===1?"one send":"two sends"}</span></div>
    <h2>${esc(x.title)}</h2>
-   <div class="offer">Offer: ${esc(OFFER)}</div>
+   <div class="offer">Offer: ${esc(OFFERS[x.ph])}</div>
    ${x.note?`<p class="none" style="margin:0">${esc(x.note)}</p>`:""}
    <div class="cards">${x.sends.map(z=>card(z,am)).join("")}</div>`;
 }
-render(); show(1);
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.ph; document.querySelectorAll(".tabs button").forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
+  render(); const f=DAYS.find(x=>!x.off&&(filter==="all"?x.d===Math.min(Math.max(TODAY,1),26):x.ph===filter)); if(f) show(f.d);
+}));
+render(); show(Math.min(Math.max(TODAY,1),26));
 </script>
 </body>
 </html>
